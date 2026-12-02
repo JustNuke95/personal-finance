@@ -13,7 +13,9 @@ Claude Code อ่านไฟล์นี้อัตโนมัติทุ�
 index.html              ← หน้าเดียวของแอป โหลด css/js ทั้งหมด
 manifest.webmanifest    ← ข้อมูล PWA
 sw.js                   ← service worker (แคชไฟล์ / ออฟไลน์ / แจ้งเวอร์ชันใหม่)
-icons/                  ← ไอคอนแอป
+icons/                  ← ไอคอนแอป (PWA)
+vendor/                 ← library และฟอนต์ที่เก็บในโปรเจกต์ (Chart.js, SortableJS, fonts/) ดู vendor/README.md
+docs/                   ← DATA-MODEL.md, UI-DESIGN.md
 css/app.css             ← design system + โหมดมืด/สว่าง
 i18n/th.json, en.json   ← คำแปลทุกข้อความ
 js/

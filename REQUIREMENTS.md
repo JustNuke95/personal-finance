@@ -32,8 +32,10 @@ prompt แต่ละขั้นจะอ้างอิงหัวข้อ 
 8. อัตราภาษี ค่าลดหย่อน ประกันสังคม กองทุนสำรองเลี้ยงชีพ และ กยศ. ตั้งค่าได้ในแอป ห้ามฝังในโค้ด
 
 ### เทคนิคและข้อมูล
-- เว็บแอปแยกไฟล์ตามโมดูล HTML + CSS + JavaScript ล้วน ไม่ใช้ build tool library ผ่าน CDN เท่าที่จำเป็น
-  (เช่น Chart.js, SortableJS) วางบน GitHub Pages
+- เว็บแอปแยกไฟล์ตามโมดูล HTML + CSS + JavaScript ล้วน ไม่ใช้ build tool
+  library เก็บเป็นไฟล์ในโฟลเดอร์ `vendor/` เท่าที่จำเป็น (Chart.js, SortableJS, ฟอนต์ Inter + Noto Sans Thai)
+  ยกเว้น Google Identity Services ที่ต้องโหลดจาก Google (โหลดเมื่อซิงก์เท่านั้น) · ไอคอนใช้อีโมจิ · วางบน GitHub Pages
+- รายละเอียดหน้าจอ/การออกแบบ ดู `docs/UI-DESIGN.md`
 - PWA: manifest + service worker แคชไฟล์ให้เปิดออฟไลน์ได้ ติดตั้งลงหน้าจอมือถือได้ และแจ้งเมื่อมีเวอร์ชันใหม่
 - ข้อมูลเก็บใน IndexedDB ของแต่ละอุปกรณ์ และซิงก์/Backup ผ่าน Google Drive (R13)
 - ทุก record มี id (UUID), createdAt, updatedAt, deviceId, deleted (tombstone)
