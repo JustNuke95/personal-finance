@@ -8,7 +8,7 @@
 | สัญลักษณ์ | ความหมาย |
 |---|---|
 | `uuid` | string รูปแบบ UUID |
-| `uuid v5(key)` | UUID แบบ name-based สร้างจากคีย์ธุรกิจ ใช้กันซ้ำเมื่อสองเครื่องสร้าง record เดียวกัน |
+| `uuid v5(key)` | UUID แบบ name-based สร้างจากคีย์ธุรกิจ ใช้กันซ้ำเมื่อสองเครื่องสร้าง record เดียวกัน · namespace เป็นค่าคงที่ของแอป (`UUID_NAMESPACE` ใน `js/db.js` ห้ามเปลี่ยน) · สร้างผ่าน `ids.*` ใน `js/db.js` เท่านั้น |
 | `date` | `"YYYY-MM-DD"` วันที่ตามเวลาไทย ไม่มีโซนเวลา |
 | `datetime` | ISO-8601 UTC เช่น `2026-11-25T02:15:00.000Z` |
 | `satang` | จำนวนเต็ม = เงิน × 100 **ใช้กับทุกสกุลเงิน** (รวม JPY) เช่น 12,345.60 → `1234560` |
@@ -38,7 +38,7 @@
 | Field | ชนิด | บังคับ | ตัวอย่าง |
 |---|---|---|---|
 | id | uuid v5(`setting:<key>`) | ✓ | |
-| key | string | ✓ | `language`, `calendarEra`, `baseCurrency`, `monthStartDay`, `backupKeepCount`, `googleClientId`, `theme` |
+| key | string | ✓ | `language`, `calendarEra`, `baseCurrency`, `monthStartDay`, `backupKeepCount`, `googleClientId`, `theme` (`system` `light` `dark`), `seedCategoriesDone` (ใส่หมวดตั้งต้นแล้ว) |
 | value | JSON | ✓ | `"th"`, `"BE"`, `"THB"`, `25`, `10` |
 
 ### 1.2 DeviceMeta (เฉพาะเครื่อง ไม่ซิงก์ ไม่มี field กลาง)
@@ -68,6 +68,7 @@ OAuth token อยู่ในหน่วยความจำเท่าน�
 
 | Field | ชนิด | บังคับ | ตัวอย่าง | หมายเหตุ |
 |---|---|---|---|---|
+| id | uuid | ✓ | | ปกติ v4 · **หมวดตั้งต้น** ใช้ v5(`cat:seed:<kind>:<path>`) เช่น `cat:seed:expense:food.eatingOut` เพื่อให้สองเครื่องที่เปิดครั้งแรกพร้อมกันได้หมวดเดียวกัน (ค่าตั้งต้นอยู่ที่ `data/categories.seed.json`) |
 | kind | enum `income` `expense` | ✓ | `expense` | |
 | parentId | uuid → Category | – | null = หมวดหลัก | ลึกสูงสุด 2 ระดับ, kind เดียวกับหมวดแม่ |
 | nameTh / nameEn | string | อย่างน้อย 1 | `อาหารนอกบ้าน` / `Eating out` | ไม่มีภาษาที่สองให้แสดงอีกภาษา |

@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "note": "หมวดหมู่ตั้งต้นจาก docs/DATA-MODEL.md ข้อ 4 · fixed = Fixed(true)/Variable(false) · essential = Essential(true)/Non-essential(false) · หมวดย่อยรับค่าจากหมวดแม่ ยกเว้นที่ระบุเอง",
+  "income": [
+    { "code": "salary", "th": "เงินเดือนและค่าจ้าง", "en": "Salary & Wages", "icon": "💼", "color": "#15803D", "fixed": true, "essential": false, "systemKey": "salary",
+      "children": [
+        { "code": "base", "th": "เงินเดือนพื้นฐาน", "en": "Base salary" },
+        { "code": "ot", "th": "OT", "en": "Overtime", "fixed": false },
+        { "code": "bonus", "th": "โบนัส", "en": "Bonus", "fixed": false },
+        { "code": "allowance", "th": "เบี้ยเลี้ยง", "en": "Allowance" },
+        { "code": "incentive", "th": "Incentive", "en": "Incentive", "fixed": false },
+        { "code": "otherBenefits", "th": "สวัสดิการอื่น", "en": "Other benefits", "fixed": false }
+      ] },
+    { "code": "pvd", "th": "กองทุนสำรองเลี้ยงชีพ", "en": "Provident fund", "icon": "🌱", "color": "#3FA796", "fixed": true, "essential": false,
+      "children": [
+        { "code": "pvdEmployee", "th": "ส่วนพนักงาน", "en": "Employee", "systemKey": "pvdEmployee" },
+        { "code": "pvdEmployer", "th": "ส่วนนายจ้าง", "en": "Employer", "systemKey": "pvdEmployer" }
+      ] },
+    { "code": "sideIncome", "th": "รายได้เสริม", "en": "Side income", "icon": "💻", "color": "#669BBC", "fixed": false, "essential": false,
+      "children": [
+        { "code": "freelance", "th": "ฟรีแลนซ์", "en": "Freelance" },
+        { "code": "sales", "th": "ขายของ", "en": "Sales" }
+      ] },
+    { "code": "investIncome", "th": "ผลตอบแทนการลงทุน", "en": "Investment income", "icon": "📈", "color": "#7C6BC4", "fixed": false, "essential": false,
+      "children": [
+        { "code": "depositInterest", "th": "ดอกเบี้ยเงินฝาก", "en": "Deposit interest" },
+        { "code": "dividends", "th": "เงินปันผล", "en": "Dividends" },
+        { "code": "capitalGains", "th": "กำไรจากการขาย", "en": "Capital gains" }
+      ] },
+    { "code": "refunds", "th": "เงินคืน", "en": "Refunds", "icon": "💸", "color": "#F3A712", "fixed": false, "essential": false,
+      "children": [
+        { "code": "taxRefund", "th": "คืนภาษี", "en": "Tax refund" },
+        { "code": "cashback", "th": "Cashback", "en": "Cashback" },
+        { "code": "purchaseRefund", "th": "คืนสินค้า", "en": "Purchase refund" }
+      ] },
+    { "code": "otherIncome", "th": "อื่น ๆ", "en": "Other", "icon": "📦", "color": "#8E8E93", "fixed": false, "essential": false,
+      "children": [
+        { "code": "gifts", "th": "ของขวัญ/อั่งเปา", "en": "Gifts" },
+        { "code": "other", "th": "อื่น ๆ", "en": "Other" }
+      ] }
+  ],
+  "expense": [
+    { "code": "food", "th": "อาหารและเครื่องดื่ม", "en": "Food & Drinks", "icon": "🍜", "color": "#E4572E", "fixed": false, "essential": true,
+      "children": [
+        { "code": "eatingOut", "th": "อาหารนอกบ้าน", "en": "Eating out" },
+        { "code": "delivery", "th": "เดลิเวอรี", "en": "Delivery", "essential": false },
+        { "code": "groceries", "th": "วัตถุดิบ/ซูเปอร์", "en": "Groceries" },
+        { "code": "coffee", "th": "กาแฟ/เครื่องดื่ม", "en": "Coffee & drinks", "essential": false }
+      ] },
+    { "code": "housing", "th": "ที่อยู่อาศัย", "en": "Housing", "icon": "🏠", "color": "#B07D62", "fixed": true, "essential": true,
+      "children": [
+        { "code": "rent", "th": "ค่าเช่า", "en": "Rent" },
+        { "code": "commonFee", "th": "ค่าส่วนกลาง", "en": "Common fee" },
+        { "code": "repairs", "th": "ซ่อมแซม/ของใช้บ้าน", "en": "Repairs & household", "fixed": false }
+      ] },
+    { "code": "utilities", "th": "สาธารณูปโภค", "en": "Utilities", "icon": "💡", "color": "#F3A712", "fixed": true, "essential": true,
+      "children": [
+        { "code": "electricity", "th": "ค่าไฟ", "en": "Electricity", "fixed": false },
+        { "code": "water", "th": "ค่าน้ำ", "en": "Water", "fixed": false },
+        { "code": "internet", "th": "อินเทอร์เน็ต", "en": "Internet" },
+        { "code": "mobile", "th": "มือถือ", "en": "Mobile" }
+      ] },
+    { "code": "transport", "th": "เดินทาง", "en": "Transport", "icon": "🚗", "color": "#2E9CCA", "fixed": false, "essential": true,
+      "children": [
+        { "code": "fuel", "th": "น้ำมัน", "en": "Fuel" },
+        { "code": "transit", "th": "รถไฟฟ้า/รถสาธารณะ", "en": "Public transit" },
+        { "code": "taxi", "th": "แท็กซี่/Grab", "en": "Taxi & ride-hailing" },
+        { "code": "tolls", "th": "ทางด่วน/ที่จอด", "en": "Tolls & parking" },
+        { "code": "carInsurance", "th": "ประกัน/ภาษีรถ", "en": "Car insurance & tax", "fixed": true },
+        { "code": "carMaintenance", "th": "ซ่อมบำรุงรถ", "en": "Car maintenance" }
+      ] },
+    { "code": "health", "th": "สุขภาพ", "en": "Health", "icon": "🏥", "color": "#E0607E", "fixed": false, "essential": true,
+      "children": [
+        { "code": "medical", "th": "ค่ารักษา", "en": "Medical" },
+        { "code": "medicine", "th": "ยา", "en": "Medicine" },
+        { "code": "healthInsurance", "th": "ประกันสุขภาพ", "en": "Health insurance", "fixed": true },
+        { "code": "fitness", "th": "ฟิตเนส", "en": "Fitness", "fixed": true, "essential": false }
+      ] },
+    { "code": "lifeInsurance", "th": "ประกันชีวิต", "en": "Life insurance", "icon": "🛡️", "color": "#5C80BC", "fixed": true, "essential": true,
+      "children": [
+        { "code": "lifePremium", "th": "เบี้ยประกันชีวิต", "en": "Life premium" },
+        { "code": "otherInsurance", "th": "ประกันอื่น", "en": "Other insurance" }
+      ] },
+    { "code": "shopping", "th": "ช้อปปิ้ง", "en": "Shopping", "icon": "🛍️", "color": "#9B5DE5", "fixed": false, "essential": false,
+      "children": [
+        { "code": "clothing", "th": "เสื้อผ้า", "en": "Clothing" },
+        { "code": "electronics", "th": "ไอที/เครื่องใช้ไฟฟ้า", "en": "Electronics" },
+        { "code": "personalCare", "th": "ของใช้ส่วนตัว", "en": "Personal care", "essential": true }
+      ] },
+    { "code": "lifestyle", "th": "บันเทิงและไลฟ์สไตล์", "en": "Lifestyle", "icon": "🎬", "color": "#00A896", "fixed": false, "essential": false,
+      "children": [
+        { "code": "subscriptions", "th": "Subscription/สตรีมมิง", "en": "Subscriptions", "fixed": true },
+        { "code": "travel", "th": "ท่องเที่ยว", "en": "Travel" },
+        { "code": "hobbies", "th": "งานอดิเรก", "en": "Hobbies" },
+        { "code": "socializing", "th": "สังสรรค์", "en": "Socializing" }
+      ] },
+    { "code": "family", "th": "ครอบครัว", "en": "Family", "icon": "👪", "color": "#D4A5A5", "fixed": true, "essential": true,
+      "children": [
+        { "code": "parents", "th": "ให้พ่อแม่", "en": "Parents" },
+        { "code": "children", "th": "ลูก/การศึกษาลูก", "en": "Children" },
+        { "code": "pets", "th": "สัตว์เลี้ยง", "en": "Pets", "fixed": false }
+      ] },
+    { "code": "selfDev", "th": "พัฒนาตนเอง", "en": "Self-development", "icon": "📚", "color": "#A8C686", "fixed": false, "essential": false,
+      "children": [
+        { "code": "courses", "th": "คอร์สเรียน", "en": "Courses" },
+        { "code": "books", "th": "หนังสือ", "en": "Books" }
+      ] },
+    { "code": "giving", "th": "สังคมและการให้", "en": "Giving", "icon": "🎁", "color": "#C97B84", "fixed": false, "essential": false,
+      "children": [
+        { "code": "donations", "th": "ทำบุญ/บริจาค", "en": "Donations" },
+        { "code": "gifts", "th": "ของขวัญ", "en": "Gifts" },
+        { "code": "envelopes", "th": "ซองงาน", "en": "Event envelopes" }
+      ] },
+    { "code": "finance", "th": "การเงินและหนี้", "en": "Finance & Debt", "icon": "🏦", "color": "#6B7280", "fixed": true, "essential": true,
+      "children": [
+        { "code": "interest", "th": "ดอกเบี้ย", "en": "Interest", "systemKey": "interest" },
+        { "code": "fee", "th": "ค่าธรรมเนียม", "en": "Fees", "systemKey": "fee" },
+        { "code": "penalty", "th": "ค่าปรับ/ล่าช้า", "en": "Penalties", "systemKey": "penalty", "fixed": false }
+      ] },
+    { "code": "taxGov", "th": "ภาษีและราชการ", "en": "Tax & Government", "icon": "🏛️", "color": "#5C6BC0", "fixed": false, "essential": true,
+      "children": [
+        { "code": "additionalTax", "th": "ภาษีจ่ายเพิ่ม", "en": "Additional tax" },
+        { "code": "govFees", "th": "ค่าธรรมเนียมราชการ", "en": "Government fees" }
+      ] },
+    { "code": "other", "th": "อื่น ๆ", "en": "Other", "icon": "📦", "color": "#8E8E93", "fixed": false, "essential": false,
+      "children": [
+        { "code": "other", "th": "อื่น ๆ", "en": "Other" }
+      ] }
+  ]
+}
