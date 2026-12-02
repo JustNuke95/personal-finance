@@ -1,0 +1,17 @@
+# repo นี้เป็นสาธารณะ ห้าม commit ข้อมูลการเงินหรือ credential ใด ๆ
+*.json.bak
+backup*.json
+export*/
+exports/
+backups/
+*.csv
+*.xlsx
+.env
+client_secret*.json
+
+# ระบบ / editor
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
+.idea/
